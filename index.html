@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Christmas Scene</title>
+    <style>
+        /* --- 1. Scene Setup --- */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            position: relative;
+        }
+
+
+        /* --- Merry Christmas Text --- */
+        .merry-christmas {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: #E6E6FA;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 5vw;
+            text-shadow: 0 0 10px #fff, 0 0 20px #0ff, 0 0 30px #00f;
+            margin-top: 20px;
+            animation: textFadeIn 1.5s infinite alternate;
+            z-index: 50;
+        }
+
+
+        @keyframes textFadeIn {
+            from {
+                opacity: 0.8;
+                text-shadow: 0 0 5px #fff;
+            }
+
+
+            to {
+                opacity: 1;
+                text-shadow: 0 0 15px #fff, 0 0 25px #0ff;
+            }
+
+
+        }
+
+
+        /* --- Snowfall --- */
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+
+        .snowflake {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) scale(var(--size));
+                opacity: 0;
+            }
+
+
+            50% {
+                opacity: 0.8;
+            }
+
+
+            100% {
+                transform: translateY(100vh) scale(var(--size));
+                opacity: 0;
+            }
+        }
+
+
+        /* Snowflake Styles (using placeholders for brevity) */
+        .snowflake:nth-child(1) {
+            left: 10%;
+            animation-duration: 10s;
+            animation-delay: 0s;
+            --size: 0.8;
+            width: 8px;
+            height: 8px;
+        }
+
+
+        .snowflake:nth-child(2) {
+            left: 20%;
+            animation-duration: 12s;
+            animation-delay: 2s;
+            --size: 1.0;
+            width: 10px;
+            height: 10px;
+        }
+
+
+        .snowflake:nth-child(3) {
+            left: 30%;
+            animation-duration: 9s;
+            animation-delay: 4s;
+            --size: 0.7;
+            width: 7px;
+            height: 7px;
+        }
+
+
+        .snowflake:nth-child(4) {
+            left: 40%;
+            animation-duration: 11s;
+            animation-delay: 6s;
+            --size: 1.1;
+            width: 11px;
+            height: 11px;
+        }
+
+
+        .snowflake:nth-child(5) {
+            left: 50%;
+            animation-duration: 8s;
+            animation-delay: 8s;
+            --size: 0.9;
+            width: 9px;
+            height: 9px;
+        }
+
+
+        .snowflake:nth-child(6) {
+            left: 60%;
+            animation-duration: 13s;
+            animation-delay: 1s;
+            --size: 0.6;
+            width: 6px;
+            height: 6px;
+        }
+
+
+        .snowflake:nth-child(7) {
+            left: 70%;
+            animation-duration: 10s;
+            animation-delay: 3s;
+            --size: 1.2;
+            width: 12px;
+            height: 12px;
+        }
+
+
+        .snowflake:nth-child(8) {
+            left: 80%;
+            animation-duration: 14s;
+            animation-delay: 5s;
+            --size: 0.8;
+            width: 8px;
+            height: 8px;
+        }
+
+
+        .snowflake:nth-child(9) {
+            left: 90%;
+            animation-duration: 9s;
+            animation-delay: 7s;
+            --size: 1.0;
+            width: 10px;
+            height: 10px;
+        }
+
+
+        .snowflake:nth-child(10) {
+            left: 5%;
+            animation-duration: 11s;
+            animation-delay: 9s;
+            --size: 0.7;
+            width: 7px;
+            height: 7px;
+        }
+
+
+
+        /* Main container for the whole tree assembly */
+        .tree-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transform-origin: bottom center;
+            transform: scaleY(0);
+            animation: growTree 2.5s ease-out forwards;
+            margin-bottom: 60px;
+            z-index: 10;
+        }
+
+
+        /* --- Tree Components (Trunk, Layers, Star) --- */
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to right, #5d432c, #3e2b19);
+            border-radius: 5px;
+            z-index: 0;
+        }
+
+
+        .tree-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            background: linear-gradient(135deg, #2d5a27 0%, #1e421a 100%);
+            box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .layer-bottom {
+            width: 260px;
+            height: 140px;
+            bottom: 50px;
+            z-index: 1;
+        }
+
+
+        .layer-middle {
+            width: 200px;
+            height: 120px;
+            bottom: 140px;
+            z-index: 2;
+        }
+
+
+        .layer-top {
+            width: 140px;
+            height: 100px;
+            bottom: 220px;
+            z-index: 3;
+        }
+
+
+        .star {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-left: -25px;
+            background: #ffd700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            z-index: 10;
+            opacity: 0;
+            animation:
+                lightsAppear 0.5s ease-out 2.5s forwards,
+                starTwinkle 2s infinite alternate 3s;
+        }
+
+
+
+        /* --- 3. The Lights (Styles remain the same) --- */
+        .light {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 5;
+            animation:
+                lightsAppear 0.5s ease-out calc(2.5s + var(--delay)) forwards,
+                lightFlicker 1.5s infinite alternate calc(3s + var(--delay));
+        }
+
+
+        .l1 {
+            background: red;
+            top: 50%;
+            left: 30%;
+        }
+
+
+        .l2 {
+            background: gold;
+            top: 60%;
+            right: 35%;
+        }
+
+
+        .l3 {
+            background: blue;
+            top: 40%;
+            left: 25%;
+        }
+
+
+        .l4 {
+            background: rgb(255, 67, 224);
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+
+        .l5 {
+            background: red;
+            top: 45%;
+            right: 20%;
+        }
+
+
+        .l6 {
+            background: gold;
+            top: 35%;
+            left: 15%;
+        }
+
+
+        .l7 {
+            background: cyan;
+            top: 50%;
+            left: 40%;
+        }
+
+
+        .l8 {
+            background: orange;
+            top: 40%;
+            right: 35%;
+        }
+
+
+        .l9 {
+            background: rgb(81, 255, 0);
+            top: 60%;
+            right: 10%;
+        }
+
+
+
+        /* --- 4. Animations (Tree, Lights) --- */
+        @keyframes growTree {
+            0% {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+
+
+            70% {
+                transform: scaleY(1.1);
+                opacity: 1;
+            }
+
+
+            100% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes lightsAppear {
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes starTwinkle {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 10px #ffd700;
+            }
+
+
+            100% {
+                transform: scale(1.2);
+                box-shadow: 0 0 30px #ffd700, 0 0 50px #ffea74;
+                filter: brightness(1.2);
+            }
+        }
+
+
+        @keyframes lightFlicker {
+            0% {
+                box-shadow: 0 0 5px currentColor;
+                filter: brightness(1);
+                transform: scale(1);
+            }
+
+
+            100% {
+                box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+                filter: brightness(1.5);
+                transform: scale(1.1);
+            }
+        }
+
+
+        /* --- 5. Ground & Snowman (Styles remain the same) --- */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: #eef;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            box-shadow: 0 -5px 15px rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+
+        .snowman {
+            position: absolute;
+            bottom: 80px;
+            right: 80px;
+            opacity: 0;
+            animation: snowmanAppear 1s ease-out 3s forwards,
+                snowmanAppear 8s infinite alternate 4s;
+            z-index: 10;
+        }
+
+
+        /* --- Snowman body, face, hat styles (Same as previos) --- */
+        .snowman-body {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .snowman-body::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            box-shadow: inset 0 -3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .snowman-face {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            z-index: 2;
+        }
+
+        /* The eyes are already placed here */
+        .snowman-eye {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #333;
+            border-radius: 50%;
+            top: 5px;
+        }
+
+
+        .snowman-eye.left {
+            left: 5px;
+        }
+
+
+        .snowman-eye.right {
+            right: 5px;
+        }
+
+
+        .snowman-nose {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 10px solid orange;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+
+        .snowman-mouth {
+            position: absolute;
+            width: 15px;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+
+        /* --- Snowman Hat CSS (Existing, now activated) --- */
+        .snowman-hat {
+            position: absolute;
+            top: -82px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: red;
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 -5px 5px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .snowman-hat::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: -10px;
+            width: 80px;
+            height: 10px;
+            background: red;
+            border-radius: 5px;
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .snowman-hat::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+
+        @keyframes snowmanAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+
+        /* --- 6. DEER COMPONENTS & ANIMATION (NEW/UPDATED) --- */
+
+
+        .deer {
+            position: absolute;
+            bottom: 80px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+
+        .deer-main {
+            width: 80px;
+            height: 60px;
+            background: #8B4513;
+            /* Saddle Brown */
+            border-radius: 40% 60% 70% 30% / 60% 40% 70% 30%;
+            position: relative;
+            /* For legs */
+        }
+
+
+        .deer-head {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            width: 30px;
+            height: 40px;
+            background: #A0522D;
+            /* Sienna */
+            border-radius: 50%;
+            transform: rotate(10deg);
+        }
+
+
+        /* EYES */
+        .deer-eye {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: black;
+            border-radius: 50%;
+            top: 8px;
+            left: 12px;
+            z-index: 20;
+        }
+
+
+        /* HORNS/ANTLERS using pseudo-elements on the head */
+        .deer-head::before,
+        .deer-head::after {
+            content: '';
+            position: absolute;
+            background: #5d432c;
+            /* Darker brown for antlers */
+            z-index: 1;
+            /* Lower z-index than eyes */
+        }
+
+
+        /* Left Horn Base */
+        .deer-head::before {
+            width: 5px;
+            height: 15px;
+            top: -10px;
+            left: 5px;
+            transform: rotate(-25deg);
+            border-radius: 5px;
+        }
+
+
+        /* Right Horn Base (More complex shape approximation) */
+        .deer-head::after {
+            width: 5px;
+            height: 18px;
+            top: -12px;
+            right: 0px;
+            transform: rotate(20deg);
+            border-radius: 5px;
+            /* Add small branch effect */
+            box-shadow: -5px 5px 0 0 #5d432c, -10px 8px 0 0 #5d432c33;
+            /* Simple branch shadow */
+        }
+
+
+
+        .deer-leg {
+            position: absolute;
+            width: 8px;
+            height: 30px;
+            background: #5d432c;
+            /* Dark Brown */
+            bottom: -30px;
+            border-radius: 0 0 5px 5px;
+        }
+
+
+        .deer-leg.front-left {
+            left: 10px;
+            transform: rotate(-5deg);
+        }
+
+
+        .deer-leg.front-right {
+            left: 25px;
+            transform: rotate(5deg);
+        }
+
+
+        .deer-leg.back-left {
+            right: 25px;
+            transform: rotate(5deg);
+        }
+
+
+        .deer-leg.back-right {
+            right: 10px;
+            transform: rotate(-5deg);
+        }
+
+
+        /* Deer 1 (Larger) */
+        .deer.one {
+            left: 70px;
+            transform: scale(1);
+            animation:
+                deerAppear 1s ease-out 4s forwards,
+                deerWander 10s infinite alternate 5s;
+        }
+
+
+        /* Deer 2 (Smaller, slightly behind) */
+        .deer.two {
+            left: 30px;
+            bottom: 45px;
+            opacity: 0;
+            animation:
+                deerAppear 1s ease-out 4.5s forwards,
+                deerWander 12s infinite alternate 5.5s;
+        }
+
+
+        @keyframes deerAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(var(--scale, 1));
+            }
+
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(var(--scale, 1));
+            }
+        }
+
+
+        @keyframes deerWander {
+            0% {
+                transform: translateX(0) scale(var(--scale, 1));
+            }
+
+
+            50% {
+                transform: translateX(20px) scale(var(--scale, 1));
+            }
+
+
+            100% {
+                transform: translateX(-20px) scale(var(--scale, 1));
+            }
+        }
+
+        /* --- NEW: Audio Control Styles --- */
+        .audio-controls {
+            position: absolute;
+            bottom: 20px;
+            /* Adjust based on ground height */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            /* Ensure it's above the scene */
+        }
+
+        #toggle-music {
+            padding: 5px 10px;
+            font-size: 1em;
+            background-color: #f44336;
+            /* Christmas Red */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #toggle-music:hover {
+            background-color: #d32f2f;
+        }
+
+        #toggle-music:active {
+            transform: translateX(-50%) scale(0.98);
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="merry-christmas">Merry Christmas</div>
+
+
+    <div class="snow-container">
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+    </div>
+
+
+    <div class="ground"></div>
+
+
+    <div class="tree-container">
+        <div class="star"></div>
+
+
+        <div class="tree-layer layer-top">
+            <div class="light l1" style="--delay: 0.1s"></div>
+            <div class="light l2" style="--delay: 0.3s"></div>
+        </div>
+
+
+        <div class="tree-layer layer-middle">
+            <div class="light l3" style="--delay: 0.5s"></div>
+            <div class="light l4" style="--delay: 0.7s"></div>
+            <div class="light l5" style="--delay: 0.2s"></div>
+        </div>
+
+
+        <div class="tree-layer layer-bottom">
+            <div class="light l6" style="--delay: 0.4s"></div>
+            <div class="light l7" style="--delay: 0.8s"></div>
+            <div class="light l8" style="--delay: 0.6s"></div>
+            <div class="light l9" style="--delay: 0.9s"></div>
+        </div>
+
+
+        <div class="trunk"></div>
+    </div>
+
+
+    <div class="snowman">
+        <div class="snowman-body">
+
+            <div class="snowman-hat"></div>
+
+            <div class="snowman-face">
+                <div class="snowman-eye left"></div>
+                <div class="snowman-eye right"></div>
+                <div class="snowman-nose"></div>
+                <div class="snowman-mouth"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="deer one">
+        <div class="deer-main">
+            <div class="deer-head">
+                <div class="deer-eye"></div>
+            </div>
+            <div class="deer-leg front-left"></div>
+            <div class="deer-leg front-right"></div>
+            <div class="deer-leg back-left"></div>
+            <div class="deer-leg back-right"></div>
+        </div>
+    </div>
+
+
+    <div class="deer two" style="--scale: 0.7;">
+        <div class="deer-main">
+            <div class="deer-head">
+                <div class="deer-eye"></div>
+            </div>
+            <div class="deer-leg front-left"></div>
+            <div class="deer-leg front-right"></div>
+            <div class="deer-leg back-left"></div>
+            <div class="deer-leg back-right"></div>
+        </div>
+    </div>
+
+    <div class="audio-controls">
+        <audio id="christmas-music"
+            src="https://www.singing-bell.com/wp-content/uploads/2013/11/Santa-Claus-is-coming-to-town-Singing-Bell.mp3"
+            loop></audio>
+
+        <button id="toggle-music">▶ Play Christmas Music</button>
+    </div>
+
+    <script>
+        const music = document.getElementById('christmas-music');
+        const toggleButton = document.getElementById('toggle-music');
+        let isPlaying = false;
+
+        toggleButton.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                toggleButton.innerHTML = '▶ Play Christmas Music';
+            } else {
+                // Autoplay restrictions may require a user interaction to start.
+                // This 'click' event handles that interaction.
+                music.play().then(() => {
+                    toggleButton.innerHTML = '⏸ Pause Music';
+                    isPlaying = true;
+                }).catch(error => {
+                    console.error("Audio playback failed:", error);
+                    alert("Autoplay failed. Please check the song URL.");
+                });
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Optional: Update button text if the music ends (even with loop, good practice)
+        music.addEventListener('pause', () => {
+            if (!music.loop) {
+                toggleButton.innerHTML = '▶ Play Christmas Music';
+                isPlaying = false;
+            }
+        });
+
+        // Optional: Try to load the audio once the window is loaded (not necessary for controls)
+        window.onload = () => {
+            music.load();
+        };
+
+    </script>
+
+
+</body>
+
+</html>
